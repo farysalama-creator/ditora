@@ -1,11 +1,9 @@
 'use client';
 
 import {
-  ArrowLeft,
   ArrowRight,
   BarChart3,
   Check,
-  CircleUserRound,
   Download,
   Eye,
   Leaf,
@@ -14,11 +12,13 @@ import {
   Moon,
   Pencil,
   Plus,
+  Search as SearchIcon,
   Settings as SettingsIcon,
   ShoppingBag,
   Store,
   Sun,
   Trash2,
+  Upload as UploadBoxIcon,
   Utensils,
   X,
 } from 'lucide-react';
@@ -308,7 +308,7 @@ function RestaurantsSection({ isArabic, onNotify }: SectionProps) {
       <h1>{isArabic ? 'المطاعم' : 'Restaurants'}</h1>
       <button className="button button-primary small" onClick={() => setCreating(true)}><Plus size={15} />{isArabic ? 'إضافة مطعم' : 'Add restaurant'}</button>
     </header>
-    <div className="search-field admin-search"><Search isArabic={isArabic} value={search} onChange={setSearch} placeholder={isArabic ? 'ابحث عن مطعم' : 'Search restaurants'} /></div>
+    <div className="search-field admin-search"><AdminSearch isArabic={isArabic} value={search} onChange={setSearch} placeholder={isArabic ? 'ابحث عن مطعم' : 'Search restaurants'} /></div>
     {loading ? <div className="admin-table-wrap"><div className="skeleton-card"><div className="skeleton-line long" /><div className="skeleton-line" /><div className="skeleton-line" /></div></div>
       : filtered.length ? <div className="admin-table-wrap"><table className="admin-table">
         <thead><tr><th>{isArabic ? 'المطعم' : 'Restaurant'}</th><th>{isArabic ? 'المنطقة' : 'Area'}</th><th>{isArabic ? 'العمولة' : 'Commission'}</th><th>{isArabic ? 'التقييم' : 'Rating'}</th><th>{isArabic ? 'الحالة' : 'Status'}</th><th /></tr></thead>
@@ -326,11 +326,9 @@ function RestaurantsSection({ isArabic, onNotify }: SectionProps) {
   </div>;
 }
 
-function Search({ isArabic, value, onChange, placeholder }: { isArabic: boolean; value: string; onChange: (value: string) => void; placeholder: string }) {
+function AdminSearch({ isArabic, value, onChange, placeholder }: { isArabic: boolean; value: string; onChange: (value: string) => void; placeholder: string }) {
   return <label className="search-inner"><SearchIcon size={16} /><input value={value} onChange={(event) => onChange(event.target.value)} placeholder={placeholder} aria-label={isArabic ? 'بحث' : 'Search'} /></label>;
 }
-
-import { Search as SearchIcon } from 'lucide-react';
 
 function RestaurantModal({ restaurant, isArabic, onClose, onSaved }: { restaurant: AdminRestaurant | null; isArabic: boolean; onClose: () => void; onSaved: (message: string) => void }) {
   const [form, setForm] = useState({
@@ -388,8 +386,6 @@ function RestaurantModal({ restaurant, isArabic, onClose, onSaved }: { restauran
     </form>
   </div></div>;
 }
-
-import { Upload as UploadBoxIcon } from 'lucide-react';
 
 function MealsSection({ isArabic, onNotify }: SectionProps) {
   const [restaurants, setRestaurants] = useState<AdminRestaurant[]>([]);
