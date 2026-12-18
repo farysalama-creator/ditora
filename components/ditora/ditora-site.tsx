@@ -117,6 +117,7 @@ type Copy = {
     services: string;
     doctors: string;
     recipes: string;
+    restaurants: string;
     faq: string;
   };
   auth: {
@@ -249,7 +250,7 @@ type Copy = {
 
 const copy: Record<Language, Copy> = {
   en: {
-    nav: { story: 'Our approach', services: 'What we offer', doctors: 'Nutritionists', recipes: 'Recipes', faq: 'FAQ' },
+    nav: { story: 'Our approach', services: 'What we offer', doctors: 'Nutritionists', recipes: 'Recipes', restaurants: 'Restaurants', faq: 'FAQ' },
     auth: {
       login: 'Log in', signup: 'Sign up', welcome: 'Welcome back', create: 'Create your DITORA account',
       loginHint: 'Your next healthy habit is closer than you think.', signupHint: 'Save your progress and stay connected to your care team.',
@@ -301,7 +302,7 @@ const copy: Record<Language, Copy> = {
     profile: { title: 'Your DITORA profile', subtitle: 'Keep your details ready for a more personal care experience.', name: 'Full name', phone: 'Phone number', age: 'Age', gender: 'Gender', height: 'Height (cm)', weight: 'Weight (kg)', goal: 'Your goal', area: 'Area', goalPlaceholder: 'Lose weight, gain weight, maintain...', save: 'Save profile', empty: 'Complete your profile when you are ready.' },
   },
   ar: {
-    nav: { story: 'نهجنا', services: 'ماذا نقدم', doctors: 'الأخصائيون', recipes: 'وصفات', faq: 'الأسئلة الشائعة' },
+    nav: { story: 'نهجنا', services: 'ماذا نقدم', doctors: 'الأخصائيون', recipes: 'وصفات', restaurants: 'المطاعم الصحية', faq: 'الأسئلة الشائعة' },
     auth: {
       login: 'تسجيل الدخول', signup: 'إنشاء حساب', welcome: 'مرحباً بعودتك', create: 'أنشئ حسابك في ديتورا', loginHint: 'خطوتك التالية نحو عادة صحية أقرب مما تتخيل.', signupHint: 'احفظ تقدمك وابقَ على تواصل مع فريق الرعاية.',
       name: 'الاسم بالكامل', email: 'البريد الإلكتروني', password: 'كلمة المرور', continue: 'متابعة', createAccount: 'إنشاء الحساب', switchLogin: 'لديك حساب بالفعل؟ سجّل الدخول', switchSignup: 'جديد في ديتورا؟ أنشئ حساباً', logout: 'تسجيل الخروج', profile: 'ملفي الشخصي',
@@ -537,6 +538,7 @@ export default function DitoraSite() {
             <button onClick={() => scrollTo('services')}>{t.nav.services}</button>
             <button onClick={() => scrollTo('doctors')}>{t.nav.doctors}</button>
             <button onClick={() => scrollTo('recipes')}>{t.nav.recipes}</button>
+            <a href="/restaurants">{t.nav.restaurants}</a>
             <button onClick={() => scrollTo('faq')}>{t.nav.faq}</button>
           </nav>
           <div className="header-actions">
